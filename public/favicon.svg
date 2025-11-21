@@ -1,0 +1,28 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="gradC_HQ" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#4F46E5"/>
+            <stop offset="50%" stopColor="#6366F1"/>
+            <stop offset="100%" stopColor="#818CF8"/>
+        </linearGradient>
+
+        <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="blur"/>
+            <feOffset in="blur" dx="0" dy="8" result="offsetBlur"/>
+            <feFlood flood-color="rgba(0,0,0,0.15)" result="colorBlur"/>
+            <feComposite in="colorBlur" in2="offsetBlur" operator="in" result="shadow"/>
+            <feMerge>
+                <feMergeNode in="shadow"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <rect x="20" y="20" width="472" height="472" rx="128" fill="white" filter="url(#softShadow)"/>
+
+    <path d="M256 112 L368 320 L256 432 L144 320 Z" fill="url(#gradC_HQ)"/>
+
+    <path d="M256 112 L256 352" stroke="white" stroke-width="16" stroke-linecap="round"/>
+
+    <circle cx="256" cy="352" r="16" fill="white"/>
+</svg>
